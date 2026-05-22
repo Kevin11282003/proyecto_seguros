@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>Panel Administrador</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f4f7fc;
+}
+
+header{
+background:#0B3D91;
+color:white;
+padding:20px;
+}
+
+section{
+
+background:white;
+
+margin:30px;
+
+padding:25px;
+
+border-radius:18px;
+
+box-shadow:
+0 5px 18px
+rgba(0,0,0,.08);
+
+}
+
+h2{
+
+margin-bottom:20px;
+
+color:#0B3D91;
+
+}
+
+input,
+textarea,
+select{
+
+width:100%;
+
+padding:12px;
+
+margin-top:10px;
+
+margin-bottom:15px;
+
+border-radius:10px;
+
+border:1px solid #ddd;
+
+}
+
+button{
+
+padding:12px 18px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+background:#0B3D91;
+
+color:white;
+
+margin:5px;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+}
+
+td,
+th{
+
+padding:10px;
+
+border:1px solid #ddd;
+
+}
+
+img{
+
+width:120px;
+
+border-radius:10px;
+
+}
+
+.card{
+
+padding:20px;
+
+border:1px solid #eee;
+
+margin-bottom:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>
+Panel Administrador
+</h1>
+
+</header>
+
+<!-- SEGUROS -->
+
+<section>
+
+<h2>
+Seguros
+</h2>
+
+<input
+id="tituloSeguroNuevo"
+placeholder="Título">
+
+<textarea
+id="descripcionSeguro"
+placeholder="Descripción">
+</textarea>
+
+<button onclick="crearSeguro()">
+
+Agregar
+
+</button>
+
+<div id="listaSeguros"></div>
+
+</section>
+    
+    
+<!-- DESCRIPCION SEGUROS-->
+
+<section>
+
+<h2>
+Descripción Seguros
+</h2>
+
+    <form id="formImg">
+
+<input
+type="file"
+name="imagen"
+required>
+
+<select
+id="tituloSeguro"
+name="titulo"
+required>
+
+</select>
+<textarea
+name="descripcion"
+required>
+</textarea>
+
+<button>
+
+Subir
+
+</button>
+
+</form>
+
+<div
+id="listaDescripcion">
+
+</div>
+
+</section>
+
+
+<!-- CLIENTES -->
+
+<section>
+
+<h2>
+Clientes
+</h2>
+
+<select
+id="filtroEstado"
+onchange="cargarClientes()">
+
+<option value="">
+Todos
+</option>
+
+<option>
+pendiente
+</option>
+
+<option>
+en progreso
+</option>
+
+<option>
+finalizado :)
+</option>
+
+<option>
+finalizado :(
+</option>
+
+</select>
+
+<select
+id="orden"
+onchange="cargarClientes()">
+
+<option value="ASC">
+Menor → Mayor
+</option>
+
+<option value="DESC">
+Mayor → Menor
+</option>
+
+</select>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Nombre</th>
+
+<th>Teléfono</th>
+
+<th>Correo</th>
+
+<th>Estado</th>
+
+<th></th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="tablaClientes">
+
+</tbody>
+
+</table>
+
+</section>
+
+
+<script>
+
+async function api(
+url,
+data=null
+){
+
+return fetch(
+url,
+{
+
+method:
+data
+?
+"POST"
+:
+"GET",
+
+body:
+data
+?
+JSON.stringify(
+data
+)
+:
+null,
+
+headers:{
+"Content-Type":
+"application/json"
+}
+
+}
+
+)
+.then(
+r=>
+r.json()
+);
+
+}
+
+/* CRUD SEGUROS */
+
+async function cargarSeguros(){
+
+const datos =
+await api(
+"api/seguros.php"
+);
+
+let html =
+"";
+
+datos.forEach(
+x=>{
+
+html+=`
+
+<div class="card">
+
+<input
+value="${x.titulo}"
+
+id="t_${x.titulo}">
+
+<textarea
+id="d_${x.titulo}">
+
+${x.descripcion}
+
+</textarea>
+
+<button
+onclick="editarSeguro('${x.titulo}')">
+
+Guardar
+
+</button>
+
+<button
+onclick="eliminarSeguro('${x.titulo}')">
+
+Eliminar
+
+</button>
+
+</div>
+
+`;
+
+});
+
+document
+.getElementById(
+"listaSeguros"
+)
+.innerHTML=
+html;
+
+}
+
+async function crearSeguro(){
+
+await api(
+"api/seguros.php",
+{
+
+accion:
+"crear",
+
+titulo:
+document
+.getElementById(
+"tituloSeguroNuevo"
+)
+.value,
+
+descripcion:
+descripcionSeguro.value
+
+}
+
+);
+
+cargarSeguros();
+
+}
+
+async function editarSeguro(
+titulo
+){
+
+await api(
+
+"api/seguros.php",
+
+{
+
+accion:
+"editar",
+
+titulo,
+
+nuevoTitulo:
+document
+.getElementById(
+`t_${titulo}`
+)
+.value,
+
+descripcion:
+document
+.getElementById(
+`d_${titulo}`
+)
+.value
+
+}
+
+);
+
+cargarSeguros();
+
+}
+
+async function eliminarSeguro(
+titulo
+){
+
+await api(
+
+"api/seguros.php",
+
+{
+
+accion:
+"eliminar",
+
+titulo
+
+}
+
+);
+
+cargarSeguros();
+
+}
+
+/* CLIENTES */
+async function cargarClientes(){
+
+const estado =
+document
+.getElementById(
+"filtroEstado"
+)
+.value;
+
+const ordenSeleccionado =
+document
+.getElementById(
+"orden"
+)
+.value;
+
+const datos =
+await api(
+
+`api/clientes.php?estado=${estado}&orden=${ordenSeleccionado}`
+
+);
+
+let html =
+"";
+
+datos.forEach(
+c=>{
+
+html+=`
+
+<tr>
+
+<td>
+
+${c.id}
+
+</td>
+
+<td>
+
+${c.nombre}
+
+</td>
+
+<td>
+
+${c.telefono}
+
+</td>
+
+<td>
+
+${c.correo}
+
+</td>
+
+<td>
+
+<select
+id="estado_${c.id}">
+
+<option
+${c.estado==="pendiente"
+?
+"selected"
+:
+""
+}>
+
+pendiente
+
+</option>
+
+<option
+${c.estado==="en progreso"
+?
+"selected"
+:
+""
+}>
+
+en progreso
+
+</option>
+
+<option
+${c.estado==="finalizado :("
+?
+"selected"
+:
+""
+}>
+
+finalizado :(
+
+</option>
+
+<option
+${c.estado==="finalizado :)"
+?
+"selected"
+:
+""
+}>
+
+finalizado :)
+
+</option>
+
+</select>
+
+</td>
+
+<td>
+
+<button
+onclick="
+guardarEstado(
+${c.id}
+)
+">
+
+✔
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+document
+.getElementById(
+"tablaClientes"
+)
+.innerHTML =
+html;
+
+}
+
+    async function guardarEstado(
+id
+){
+
+const estado =
+
+document
+.getElementById(
+`estado_${id}`
+)
+.value;
+
+await api(
+
+"api/clientes.php",
+
+{
+
+accion:
+
+"actualizar",
+
+id,
+
+estado
+
+}
+
+);
+
+alert(
+"Estado actualizado"
+);
+
+cargarClientes();
+
+}
+async function actualizarEstado(
+id,
+estado
+){
+
+await api(
+
+"api/clientes.php",
+
+{
+
+id,
+
+estado
+
+}
+
+);
+
+}
+
+/* IMAGENES */
+
+formImg.addEventListener(
+"submit",
+
+async e=>{
+
+e.preventDefault();
+
+const form =
+new FormData(
+formImg
+);
+
+await fetch(
+
+"api/subir.php",
+
+{
+
+method:
+"POST",
+
+body:
+form
+
+}
+
+);
+
+cargarDescripcion();
+
+}
+
+);
+
+async function cargarDescripcion(){
+
+const datos =
+await api(
+"api/descripcion.php"
+);
+
+let html =
+"";
+
+datos.forEach(
+x=>{
+
+html+=`
+
+<div class="card">
+
+<img
+src="api/${x.rutaimg}">
+
+<h3>
+
+${x.titulo}
+
+</h3>
+
+<p>
+
+${x.descripcion}
+
+</p>
+
+<button
+onclick="eliminarImg(${x.id})">
+
+Eliminar
+
+</button>
+
+</div>
+
+`;
+
+});
+
+listaDescripcion.innerHTML =
+html;
+
+}
+
+async function eliminarImg(
+id
+){
+
+await fetch(
+
+`api/eliminar.php?id=${id}`
+
+);
+
+cargarDescripcion();
+
+}
+
+cargarSeguros();
+
+cargarClientes();
+
+cargarDescripcion();
+
+</script>
+    
+<script>
+
+async function cargarTitulosDisponibles(){
+
+const select =
+document.getElementById(
+"tituloSeguro"
+);
+
+// Limpiar completamente
+select.innerHTML = "";
+
+// Opción inicial
+const primera =
+document.createElement(
+"option"
+);
+
+primera.value = "";
+
+primera.textContent =
+"Seleccione un seguro";
+
+select.appendChild(
+primera
+);
+
+try{
+
+const respuesta =
+await fetch(
+"obtener_titulos_disponibles.php"
+);
+
+const datos =
+await respuesta.json();
+
+console.log(
+"Titulos:",
+datos
+);
+
+if(
+!Array.isArray(datos)
+){
+
+return;
+
+}
+
+datos.forEach(
+fila=>{
+
+const opcion =
+document.createElement(
+"option"
+);
+
+opcion.value =
+fila.titulo;
+
+opcion.textContent =
+fila.titulo;
+
+select.appendChild(
+opcion
+);
+
+});
+
+}
+catch(error){
+
+console.log(
+error
+);
+
+}
+
+}
+
+window.addEventListener(
+"load",
+function(){
+
+cargarTitulosDisponibles();
+
+}
+);
+
+</script>
+</body>
+
+</html>

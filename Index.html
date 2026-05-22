@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguros</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f5f7fa;
+color:#333;
+}
+
+header{
+background:#0B3D91;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+color:white;
+font-size:28px;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+nav a:hover{
+color:#FFD700;
+}
+
+.hero{
+min-height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px;
+background:
+linear-gradient(rgba(11,61,145,.8),rgba(11,61,145,.8)),
+url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40");
+background-size:cover;
+background-position:center;
+color:white;
+}
+
+.hero-content{
+max-width:850px;
+}
+
+.hero h1{
+font-size:54px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
+line-height:1.8;
+}
+
+.btn{
+display:inline-block;
+background:#25D366;
+color:white;
+padding:15px 28px;
+border-radius:40px;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+}
+
+section{
+padding:80px 10%;
+}
+
+.titulo{
+text-align:center;
+font-size:38px;
+margin-bottom:50px;
+color:#0B3D91;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:16px;
+box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+
+.card h3{
+color:#0B3D91;
+margin-bottom:15px;
+}
+
+.card p{
+line-height:1.7;
+}
+
+.quienes{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.quienes img{
+width:100%;
+border-radius:20px;
+}
+
+.quienes-texto p{
+line-height:1.9;
+margin-bottom:20px;
+}
+
+.formulario{
+background:white;
+padding:35px;
+max-width:700px;
+margin:auto;
+border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.1);
+}
+
+input{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:16px;
+background:#0B3D91;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#082f6d;
+}
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+width:70px;
+height:70px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+text-decoration:none;
+color:white;
+box-shadow:0 6px 20px rgba(0,0,0,.3);
+}
+
+@media(max-width:900px){
+
+header{
+flex-direction:column;
+gap:20px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero h1{
+font-size:36px;
+}
+
+.quienes{
+grid-template-columns:1fr;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">Seguros</div>
+
+<nav>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#seguros">Seguros</a></li>
+<li><a href="#quienes">Quiénes Somos</a></li>
+<li><a href="#llamada">Te llamamos gratis</a></li>
+</ul>
+</nav>
+</header>
+
+
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+
+<h1>Protege lo que más valoras</h1>
+
+<p>
+Encuentra opciones de seguros diseñadas para brindarte tranquilidad,
+respaldo y acompañamiento cuando más lo necesites.
+</p>
+
+<a class="btn"
+href="https://wa.me/573001234567?text=Hola,%20quiero%20información%20sobre%20seguros"
+target="_blank">
+
+Hablar con un asesor
+
+</a>
+
+</div>
+
+</section>
+
+
+<section id="seguros">
+
+<h2 class="titulo">Nuestros Seguros</h2>
+
+<div class="cards" id="cards-seguros">
+
+<!-- Las cards se insertarán aquí -->
+
+</div>
+
+</section>
+
+
+<section id="quienes">
+
+<h2 class="titulo">Quiénes Somos</h2>
+
+<div class="quienes">
+
+<img
+src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+alt="Equipo de seguros">
+
+<div class="quienes-texto">
+
+<p>
+Somos una empresa enfocada en brindar orientación y soluciones de protección
+para personas, familias y empresas.
+</p>
+
+<p>
+Nuestro objetivo es ayudarte a conocer alternativas de seguros de manera
+simple, clara y acompañada por asesores especializados.
+</p>
+
+<a class="btn"
+href="https://wa.me/573001234567?text=Hola,%20quiero%20asesoría"
+target="_blank">
+
+Solicitar asesoría
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="llamada">
+
+<h2 class="titulo">Te llamamos gratis</h2>
+
+<div class="formulario">
+
+<label class="mensaje">
+Solo letras y espacios
+</label>
+
+<input
+id="nombre"
+type="text"
+placeholder="Nombre completo"
+maxlength="60"
+>
+
+<label class="mensaje">
+Número colombiano (3XXXXXXXXX)
+</label>
+
+<input
+id="telefono"
+type="tel"
+placeholder="3001234567"
+maxlength="10"
+>
+
+<label class="mensaje">
+Solo correos Gmail válidos
+</label>
+
+<input
+id="correo"
+type="email"
+placeholder="ejemplo@gmail.com"
+>
+
+<button onclick="guardarCliente()">
+Solicitar llamada
+</button>
+
+<div id="resultado"></div>
+
+</div>
+
+</section>
+
+
+<footer class="footer">
+
+<div class="footer-contenedor">
+
+<div class="footer-col">
+
+<img src="logo.png" alt="Logo Seguros" class="footer-logo">
+
+<p>
+Empresa especializada en soluciones de protección y seguros para
+personas y familias. Comprometidos con brindar acompañamiento,
+respaldo y atención personalizada.
+</p>
+
+<div class="redes">
+
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+<a href="#">TikTok</a>
+<a href="#">YouTube</a>
+
+</div>
+
+</div>
+
+
+<div class="footer-col">
+
+<h3>INFORMACIÓN</h3>
+
+<ul>
+<li><a href="#">Seguro médico</a></li>
+<li><a href="#">Seguro de vida</a></li>
+<li><a href="#">Seguro vehicular</a></li>
+<li><a href="#">Contacto</a></li>
+<li><a href="#">Blog</a></li>
+
+</ul>
+
+</div>
+
+
+<div class="footer-col">
+
+<h3>CONTRATACIÓN</h3>
+
+<ul>
+
+<li><a href="#">Documentos de interés</a></li>
+<li><a href="#">Guía de contratación</a></li>
+<li><a href="#">Coberturas</a></li>
+<li><a href="#">Preguntas frecuentes</a></li>
+
+</ul>
+
+</div>
+
+
+<div class="footer-col">
+
+<h3>CONTACTO</h3>
+
+<p>📞 +57 300 123 4567</p>
+
+<p>✉ contacto@tuseguro.com</p>
+
+<p>
+📍 Calle Principal #123<br>
+Bogotá – Colombia
+</p>
+
+<a class="footer-btn"
+href="https://wa.me/573001234567?text=Hola,%20quiero%20más%20información"
+target="_blank">
+
+Hablar con un asesor
+
+</a>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<a class="whatsapp"
+href="https://wa.me/573001234567?text=Hola,%20quiero%20más%20información"
+target="_blank">
+
+☎
+
+</a>
+
+
+<script>
+
+function enviarWhatsapp(){
+
+window.open(
+"https://wa.me/573001234567?text=Hola,%20quiero%20que%20me%20llamen%20gratis",
+"_blank"
+);
+
+}
+
+</script>
+
+
+<!-- Las cards se cargan aquí -->
+<script>
+
+async function cargarSeguros(){
+
+const contenedor =
+document.getElementById(
+"cards-seguros"
+);
+
+contenedor.innerHTML =
+"<p>Cargando seguros...</p>";
+
+try{
+
+const respuesta =
+await fetch(
+"obtener_seguros.php"
+);
+
+const datos =
+await respuesta.json();
+
+contenedor.innerHTML =
+"";
+
+if(
+!datos ||
+datos.length === 0
+){
+
+contenedor.innerHTML = `
+
+<div class="card">
+
+<h3>
+Sin registros
+</h3>
+
+<p>
+Actualmente no hay seguros disponibles.
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+datos.forEach(
+seguro => {
+
+const card =
+document.createElement(
+"div"
+);
+
+card.classList.add(
+"card"
+);
+
+card.innerHTML = `
+
+<h3>
+${seguro.titulo}
+</h3>
+
+<p>
+${seguro.descripcion}
+</p>
+
+`;
+
+// Evento clic
+card.addEventListener(
+"click",
+function(){
+
+window.location.href =
+
+`detalles_seguros.html?titulo=${
+encodeURIComponent(
+seguro.titulo
+)
+}`;
+
+}
+
+);
+
+contenedor.appendChild(
+card
+);
+
+});
+
+}
+catch(error){
+
+console.error(error);
+
+contenedor.innerHTML = `
+
+<div class="card">
+
+<h3>
+Error</h3>
+
+<p>
+No se pudieron cargar los seguros.
+</p>
+
+</div>
+
+`;
+
+}
+
+}
+
+window.onload =
+cargarSeguros;
+
+</script>
+
+<!-- Insertar datos -->
+<script>
+
+const nombreInput =
+document.getElementById("nombre");
+
+nombreInput.addEventListener(
+"input",
+function(){
+
+this.value =
+this.value.replace(
+/[^a-zA-ZÁÉÍÓÚáéíóúÑñ\s]/g,
+""
+);
+
+}
+);
+
+const telefonoInput =
+document.getElementById(
+"telefono"
+);
+
+telefonoInput.addEventListener(
+"input",
+function(){
+
+this.value =
+this.value
+.replace(/\D/g,"")
+.substring(0,10);
+
+}
+);
+
+async function guardarCliente(){
+
+const nombre =
+document
+.getElementById(
+"nombre"
+)
+.value
+.trim();
+
+const telefono =
+document
+.getElementById(
+"telefono"
+)
+.value
+.trim();
+
+const correo =
+document
+.getElementById(
+"correo"
+)
+.value
+.trim();
+
+const resultado =
+document.getElementById(
+"resultado"
+);
+
+resultado.className="";
+resultado.innerHTML="";
+
+const regexNombre =
+/^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$/;
+
+const regexTelefono =
+/^3\d{9}$/;
+
+const regexCorreo =
+/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+if(
+!regexNombre.test(nombre)
+){
+
+resultado.className=
+"error";
+
+resultado.innerHTML=
+"Nombre inválido";
+
+return;
+
+}
+
+if(
+!regexTelefono.test(
+telefono
+)
+){
+
+resultado.className=
+"error";
+
+resultado.innerHTML=
+"Teléfono inválido. Debe iniciar por 3 y tener 10 números.";
+
+return;
+
+}
+
+if(
+!regexCorreo.test(
+correo
+)
+){
+
+resultado.className=
+"error";
+
+resultado.innerHTML=
+"Ingrese un correo válido.";
+
+return;
+
+}
+
+try{
+
+const respuesta =
+await fetch(
+"guardar_cliente.php",
+{
+
+method:
+"POST",
+
+headers:{
+"Content-Type":
+"application/json"
+},
+
+body:
+JSON.stringify({
+
+nombre,
+telefono,
+correo
+
+})
+
+}
+
+);
+
+const data =
+await respuesta.json();
+
+if(
+data.ok
+){
+
+resultado.className=
+"ok";
+
+resultado.innerHTML=
+"Solicitud enviada correctamente";
+
+document
+.getElementById(
+"nombre"
+).value="";
+
+document
+.getElementById(
+"telefono"
+).value="";
+
+document
+.getElementById(
+"correo"
+).value="";
+
+}
+else{
+
+resultado.className=
+"error";
+
+resultado.innerHTML=
+data.error;
+
+}
+
+}
+catch{
+
+resultado.className=
+"error";
+
+resultado.innerHTML=
+"Error al enviar";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
